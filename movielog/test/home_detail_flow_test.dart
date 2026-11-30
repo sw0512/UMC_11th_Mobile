@@ -23,6 +23,7 @@ void main() {
           initialLocation: '/movies/550',
           movieService: TmdbFixtureService(),
           ratingService: service,
+          favoriteService: FavoriteFixtureService(),
         ),
       );
       await tester.pumpAndSettle();

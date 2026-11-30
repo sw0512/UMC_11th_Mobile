@@ -1,3 +1,6 @@
+import 'package:movielog/data/services/favorite_api_service.dart';
+import 'package:movielog/data/models/favorite_dto.dart';
+
 import 'dart:async';
 
 import 'package:dio/dio.dart';
@@ -173,5 +176,50 @@ class DetailFixtureService extends TmdbFixtureService {
       throw DioException(requestOptions: RequestOptions(path: '/movie/$id'));
     }
     return missing.contains(id) ? null : movie(id);
+  }
+}
+
+class FavoriteFixtureService extends FavoriteApiService {
+  FavoriteFixtureService() : super(Dio(), sessionVersion: () => 0);
+  bool favorite = false;
+  Object? failure;
+  int writes = 0;
+  @override
+  Future<bool> check(int id) async {
+    if (failure != null) throw failure!;
+    return favorite;
+  }
+
+  @override
+  Future<List<FavoriteDto>> fetchAll() async {
+    if (failure != null) throw failure!;
+    return favorite
+        ? [
+            FavoriteDto(
+              favoriteId: 1,
+              movieId: 550,
+              createdAt: DateTime.utc(2026),
+            ),
+          ]
+        : [];
+  }
+
+  @override
+  Future<FavoriteDto> add(int id) async {
+    writes++;
+    if (failure != null) throw failure!;
+    favorite = true;
+    return FavoriteDto(
+      favoriteId: 1,
+      movieId: id,
+      createdAt: DateTime.utc(2026),
+    );
+  }
+
+  @override
+  Future<void> remove(int id) async {
+    writes++;
+    if (failure != null) throw failure!;
+    favorite = false;
   }
 }

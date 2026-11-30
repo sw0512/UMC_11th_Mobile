@@ -35,7 +35,7 @@ class MemberApiService {
     try {
       return _parse(
         await _dio.get<Map<String, dynamic>>(
-          '/v7/members/me',
+          '/v8/members/me',
           options: _authOptions,
         ),
       );
@@ -48,7 +48,7 @@ class MemberApiService {
     try {
       return _parse(
         await _dio.patch<Map<String, dynamic>>(
-          '/v7/members/me',
+          '/v8/members/me',
           data: {'nickname': nickname.trim()},
           options: _authOptions,
         ),

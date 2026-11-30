@@ -49,3 +49,11 @@ app.*.map.json
 
 # TMDB personal token
 .env
+
+# Release signing materials
+/android/key.properties
+/android/.signing/
+**/*.jks
+**/*.keystore
+**/*.p8
+**/*.mobileprovision

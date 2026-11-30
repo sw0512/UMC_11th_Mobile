@@ -1,4 +1,4 @@
-package com.example.movielog
+package dev.sw0512.movielog
 
 import io.flutter.embedding.android.FlutterActivity
 

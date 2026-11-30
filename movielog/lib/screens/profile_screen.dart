@@ -18,6 +18,11 @@ class ProfileScreen extends StatelessWidget {
         title: const Text('내 프로필'),
         centerTitle: true,
         actions: [
+          IconButton(
+            tooltip: '앱 정보',
+            onPressed: () => context.push('/my/about'),
+            icon: const Icon(Icons.info_outline),
+          ),
           TextButton(
             onPressed: auth.storageCleanupInProgress ? null : auth.logout,
             child: const Text('로그아웃'),
@@ -65,6 +70,13 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => context.push('/my/ratings'),
+                ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.bookmark_outline),
+                  title: const Text('내 즐겨찾기'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/my/favorites'),
                 ),
               ],
             ),

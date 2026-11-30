@@ -16,9 +16,9 @@ class AuthInterceptor extends Interceptor {
       options.uri.scheme == 'https' &&
       options.uri.host == 'workbook.devnoco.com' &&
       options.uri.port == 443 &&
-      (options.uri.path == '/v7/members/me' ||
-          options.uri.path == '/v7/ratings' ||
-          RegExp(r'^/v7/ratings/[0-9]+$').hasMatch(options.uri.path));
+      RegExp(
+        r'^/v[78]/(members/me|ratings(?:/[0-9]+)?|favorites(?:/[0-9]+)?|movie-records)$',
+      ).hasMatch(options.uri.path);
   @override
   void onRequest(
     RequestOptions options,
