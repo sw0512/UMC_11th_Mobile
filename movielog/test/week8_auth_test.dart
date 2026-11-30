@@ -235,14 +235,14 @@ void main() {
       return body(200, wrapper(null));
     });
     for (final url in [
-      '/v7/members/me',
-      '/v7/ratings',
-      '/v7/ratings/12',
-      '/v7/auth/login',
-      '/v7/members/1/ratings',
-      '/v7/ratings/12/extra',
-      'https://api.themoviedb.org/v7/ratings',
-      'http://workbook.devnoco.com/v7/ratings',
+      '/v8/members/me',
+      '/v8/ratings',
+      '/v8/ratings/12',
+      '/v8/auth/login',
+      '/v8/members/1/ratings',
+      '/v8/ratings/12/extra',
+      'https://api.themoviedb.org/v8/ratings',
+      'http://workbook.devnoco.com/v8/ratings',
     ]) {
       await client.get(
         url,
@@ -282,7 +282,7 @@ void main() {
         started.complete();
         return pending.future;
       });
-      final old = client.get('/v7/ratings/1');
+      final old = client.get('/v8/ratings/1');
       final expected = expectLater(old, throwsA(isA<DioException>()));
       await started.future;
       version = 2;
@@ -303,7 +303,7 @@ void main() {
         }),
       );
       await expectLater(
-        client.get('/v7/ratings/1'),
+        client.get('/v8/ratings/1'),
         throwsA(isA<DioException>()),
       );
       expect(expired, 0);
@@ -315,7 +315,7 @@ void main() {
         }),
       );
       await expectLater(
-        client.get('/v7/ratings/1'),
+        client.get('/v8/ratings/1'),
         throwsA(isA<DioException>()),
       );
       expect(expired, 1);
@@ -354,10 +354,10 @@ void main() {
     await service.updateRating(ratingId: 12, score: 3, comment: ' ');
     await service.deleteRating(12);
     expect(sent.map((o) => o.path), [
-      '/v7/members/25/ratings',
-      '/v7/ratings',
-      '/v7/ratings/12',
-      '/v7/ratings/12',
+      '/v8/members/25/ratings',
+      '/v8/ratings',
+      '/v8/ratings/12',
+      '/v8/ratings/12',
     ]);
     expect(sent[1].data, {'movieId': 550, 'score': 4});
     expect(sent[2].data, {'score': 3, 'comment': null});

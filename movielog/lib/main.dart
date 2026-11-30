@@ -15,6 +15,8 @@ import 'data/services/auth_api_service.dart';
 import 'data/services/member_api_service.dart';
 import 'view_models/auth_view_model.dart';
 import 'view_models/session_ratings.dart';
+import 'view_models/favorites_view_model.dart';
+import 'data/services/favorite_api_service.dart';
 import 'services/email_preference.dart';
 import 'router/app_router.dart';
 import 'theme/app_theme.dart';
@@ -31,6 +33,7 @@ class MyApp extends StatelessWidget {
     this.movieService,
     this.signUpService,
     this.ratingService,
+    this.favoriteService,
     this.authViewModel,
     this.memberApiService,
     this.tokenStorage,
@@ -41,6 +44,7 @@ class MyApp extends StatelessWidget {
   final TmdbMovieService? movieService;
   final SignUpService? signUpService;
   final RatingApiService? ratingService;
+  final FavoriteApiService? favoriteService;
   final AuthViewModel? authViewModel;
   final MemberApiService? memberApiService;
   final TokenStorage? tokenStorage;
@@ -61,6 +65,9 @@ class MyApp extends StatelessWidget {
         create: (c) => _Services(c.read<TokenStorage>(), authViewModel),
         dispose: (_, s) => s.close(),
       ),
+      ChangeNotifierProvider<AuthViewModel>(
+        create: (c) => c.read<_Services>().auth,
+      ),
       Provider<SignUpService>(
         create: (c) =>
             signUpService ?? SignUpService(c.read<_Services>().publicClient),
@@ -77,14 +84,26 @@ class MyApp extends StatelessWidget {
               sessionVersion: () => c.read<AuthViewModel>().sessionVersion,
             ),
       ),
+      Provider<FavoriteApiService>(
+        create: (c) =>
+            favoriteService ??
+            FavoriteApiService(
+              c.read<_Services>().authClient,
+              sessionVersion: () => c.read<AuthViewModel>().sessionVersion,
+            ),
+      ),
       Provider<TmdbMovieService>(
         create: (_) => movieService ?? TmdbMovieService(createTmdbClient()),
       ),
-      ChangeNotifierProvider<AuthViewModel>(
-        create: (c) => c.read<_Services>().auth,
-      ),
       ChangeNotifierProvider<SessionRatings>(
         create: (c) => SessionRatings(c.read<AuthViewModel>()),
+      ),
+      ChangeNotifierProvider<FavoritesViewModel>(
+        create: (c) => FavoritesViewModel(
+          c.read<FavoriteApiService>(),
+          c.read<TmdbMovieService>(),
+          c.read<AuthViewModel>(),
+        ),
       ),
     ],
     child: _RouterApp(

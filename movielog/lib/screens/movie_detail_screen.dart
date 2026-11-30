@@ -6,6 +6,7 @@ import '../models/movie.dart';
 import '../widgets/tmdb_poster_image.dart';
 import '../theme/app_colors.dart';
 import '../widgets/rating_dialog.dart';
+import '../widgets/favorite_button.dart';
 
 import 'package:provider/provider.dart';
 
@@ -22,15 +23,6 @@ class MovieDetailScreen extends StatefulWidget {
 }
 
 class _MovieDetailScreenState extends State<MovieDetailScreen> {
-  bool isFavorite = false;
-
-  void toggleFavorite() {
-    setState(() => isFavorite = !isFavorite);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(isFavorite ? '즐겨찾기에 추가했어요.' : '즐겨찾기에서 삭제했어요.')),
-    );
-  }
-
   Future<void> showRatingDialog() async {
     final vm = context.read<MovieDetailViewModel>();
     final saved = await showDialog<bool>(
@@ -66,15 +58,7 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
             child: Row(
               children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: toggleFavorite,
-                    icon: Icon(
-                      isFavorite ? Icons.bookmark : Icons.bookmark_outline,
-                    ),
-                    label: Text(isFavorite ? '즐겨찾기 됨' : '즐겨찾기'),
-                  ),
-                ),
+                Expanded(child: FavoriteButton(movie: vm.movie)),
                 const SizedBox(width: 12),
                 Expanded(
                   child: FilledButton.icon(

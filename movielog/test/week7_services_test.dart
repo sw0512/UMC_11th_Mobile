@@ -93,7 +93,7 @@ void main() {
         ),
       );
       expect(response.result!.memberId, 77);
-      expect(sent!.path, '/v7/members');
+      expect(sent!.path, '/v8/members');
       expect(sent!.method, 'POST');
       missing = true;
       await expectLater(

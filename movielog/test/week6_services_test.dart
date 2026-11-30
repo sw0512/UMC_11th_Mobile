@@ -28,7 +28,7 @@ void main() {
     expect(await RatingApiService(dio, dio).fetchMyRatings(1), isEmpty);
     expect(requests[0].uri.pathSegments.last, '영화/광');
     expect(requests[1].uri.pathSegments.last, 'name+tag@example.com');
-    expect(requests[2].path, '/v7/members/1/ratings');
+    expect(requests[2].path, '/v8/members/1/ratings');
     expect(
       requests.every(
         (r) => r.method == 'GET' && !r.headers.containsKey('Authorization'),

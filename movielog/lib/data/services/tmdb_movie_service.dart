@@ -15,6 +15,19 @@ class TmdbMovieService {
     return TmdbMoviePageDto.fromJson(response.data!);
   }
 
+  Future<TmdbMoviePageDto> searchMovies(String query, {int page = 1}) async {
+    final response = await _dio.get<Map<String, dynamic>>(
+      '/search/movie',
+      queryParameters: {
+        'query': query.trim(),
+        'language': 'ko-KR',
+        'page': page,
+        'include_adult': false,
+      },
+    );
+    return TmdbMoviePageDto.fromJson(response.data!);
+  }
+
   Future<TmdbMoviePageDto> discoverMovies({
     required int page,
     List<int>? genreIds,

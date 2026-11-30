@@ -1,3 +1,10 @@
+import '../screens/about_screen.dart';
+import '../screens/favorites_screen.dart';
+import '../screens/movie_search_screen.dart';
+import '../view_models/about_view_model.dart';
+import '../view_models/movie_search_view_model.dart';
+import '../data/services/app_info_service.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -107,6 +114,19 @@ class AppRouter {
               builder: (c, s) => const ProfileScreen(),
               routes: [
                 GoRoute(
+                  path: 'about',
+                  parentNavigatorKey: root,
+                  builder: (c, s) => ChangeNotifierProvider(
+                    create: (_) => AboutViewModel(AppInfoService())..load(),
+                    child: const AboutScreen(),
+                  ),
+                ),
+                GoRoute(
+                  path: 'favorites',
+                  parentNavigatorKey: root,
+                  builder: (c, s) => const FavoritesScreen(),
+                ),
+                GoRoute(
                   path: 'ratings',
                   parentNavigatorKey: root,
                   builder: (c, s) => ChangeNotifierProvider(
@@ -136,6 +156,13 @@ class AppRouter {
               ],
             ),
           ],
+        ),
+        GoRoute(
+          path: '/search',
+          builder: (c, s) => ChangeNotifierProvider(
+            create: (c) => MovieSearchViewModel(c.read<TmdbMovieService>()),
+            child: const MovieSearchScreen(),
+          ),
         ),
         GoRoute(
           path: '/movies/:movieId',

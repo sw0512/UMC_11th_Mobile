@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../theme/app_colors.dart';
 
@@ -19,7 +20,8 @@ class HomeHeader extends StatelessWidget {
           ),
         ),
         IconButton(
-          onPressed: () {},
+          onPressed: () => context.push('/search'),
+          tooltip: '영화 검색',
           icon: const Icon(Icons.search, size: 32, color: AppColors.violet),
         ),
       ],
